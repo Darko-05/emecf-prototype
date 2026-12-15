@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Prototype de vente e-MECeF</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 1100px; }
+  #bandeau { display:none; background:#b45309; color:#fff; padding:.6rem 1rem; font-weight:700; margin-bottom:1rem; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; }
+  .cols { display:grid; grid-template-columns: 1fr 360px; gap: 2rem; }
+  button { cursor:pointer; }
+  #resultat { white-space: pre-wrap; background:#f3f4f6; padding:1rem; margin-top:1rem; }
+  .note { color:#555; font-size:.9em; }
+</style>
+</head>
+<body>
+<div id="bandeau">MODE SIMULATION — réponses fictives, aucun appel à la DGI</div>
+<h1>Prototype de vente (e-MECeF, bac à sable / simulation)</h1>
+<p class="note">Données fictives uniquement. Les taux affichés sont des taux de démonstration (à confirmer via la fiche technique).</p>
+<div class="cols">
+  <section>
+    <h2>Catalogue</h2>
+    <table><thead><tr><th>Code</th><th>Article</th><th>Prix HT (FCFA)</th><th>Groupe</th><th>Stock</th><th></th></tr></thead>
+    <tbody id="articles"></tbody></table>
+  </section>
+  <section>
+    <h2>Panier</h2>
+    <div id="panier"><em>Panier vide</em></div>
+    <p id="totaux"></p>
+    <label>Client : <input id="client_nom" placeholder="Client comptant"></label><br>
+    <label>IFU client (optionnel) : <input id="client_ifu"></label><br>
+    <label>Paiement :
+      <select id="paiement">
+        <option>ESPECES</option><option>VIREMENT</option><option>CARTEBANCAIRE</option>
+        <option>MOBILEMONEY</option><option>CHEQUES</option><option>CREDIT</option><option>AUTRE</option>
+      </select>
+    </label><br><br>
+    <button id="valider">Valider la vente et normaliser</button>
+    <button id="reessayer" disabled>Réessayer la normalisation</button>
+  </section>
+</div>
+<pre id="resultat"></pre>
+<script>
+let articles = [], panier = new Map(), derniereVente = null;
+async function charger() {
+  const etat = await (await fetch('/api/etat')).json();
+  if (etat.simulation) document.getElementById('bandeau').style.display = 'block';
+  articles = await (await fetch('/api/articles')).json();
+  document.getElementById('articles').innerHTML = articles.map(a =>
+    `<tr><td>${a.code}</td><td>${a.nom}</td><td>${a.prix_ht}</td><td>${a.groupe_taxe}</td><td>${a.stock}</td>
+     <td><button onclick="ajouter(${a.id})">Ajouter</button></td></tr>`).join('');
+  afficherPanier();
+}
+function ajouter(id) { panier.set(id, (panier.get(id) || 0) + 1); afficherPanier(); }
+function fixer(id, q) { q <= 0 ? panier.delete(id) : panier.set(id, q); afficherPanier(); }
+function afficherPanier() {
+  let html = '', ht = 0, ttc = 0;
+  for (const [id, q] of panier) {
+    const a = articles.find(x => x.id === id);
+    const st = a.prix_ht * q; ht += st; ttc += st + Math.round(st * a.taux_demo_pourcent / 100);
+    html += `<div>${a.nom} × <input type="number" min="0" value="${q}" style="width:3.5em"
+      onchange="fixer(${id}, parseInt(this.value||'0'))">
+      <button onclick="fixer(${id},0)">Retirer</button> — ${st} FCFA HT</div>`;
+  }
+  document.getElementById('panier').innerHTML = html || '<em>Panier vide</em>';
+  document.getElementById('totaux').textContent = panier.size ? `Total HT : ${ht} FCFA — Total attendu (taux démo) : ${ttc} FCFA` : '';
+}
+function afficherResultat(v) {
+  derniereVente = v;
+  document.getElementById('reessayer').disabled = !(v.statut === 'ARetenter');
+  document.getElementById('resultat').textContent = JSON.stringify(v, null, 2)
+    + '\n\nStatut : ' + v.statut + ' — ' + (v.message_statut || '')
+    + (v.code_m_e_cef ? '\nCode MECeF : ' + v.code_m_e_cef : '')
+    + (v.qr_code ? '\nQR code : ' + v.qr_code : '');
+}
+document.getElementById('valider').onclick = async () => {
+  const corps = {
+    client_nom: document.getElementById('client_nom').value || null,
+    client_ifu: document.getElementById('client_ifu').value || null,
+    type_paiement: document.getElementById('paiement').value,
+    lignes: [...panier].map(([article_id, quantite]) => ({ article_id, quantite }))
+  };
+  const r = await fetch('/api/ventes', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(corps) });
+  afficherResultat(await r.json());
+};
+document.getElementById('reessayer').onclick = async () => {
+  if (!derniereVente) return;
+  const r = await fetch(`/api/ventes/${derniereVente.id}/reessayer`, { method: 'POST' });
+  afficherResultat(await r.json());
+};
+charger();
+</script>
+</body>
+</html>
