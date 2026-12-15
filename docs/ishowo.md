@@ -4,7 +4,7 @@
 >
 > Légende des types de facture : l'enum Swagger vaut `FV | FA | EV | EA`, sans description. Tant que `GET /api/info/invoiceTypes` ou la fiche technique n'a pas livré les descriptions, aucune ligne ne peut affirmer qu'un type précis correspond à l'avoir ou à l'annulation.
 >
-> **Mise à jour du 2026-12-15 — fiche technique absente :** la fiche PDF annoncée dans `docs/fiche-technique.pdf` est introuvable sur le disque (dépôt, Bureau, Documents, Téléchargements vérifiés). Conformément à la consigne, **tout ce qui n'est pas vérifié dans la fiche est passé en « à confirmer »** : la colonne « Appel e-MECeF » vaut donc désormais « à confirmer » pour toutes les lignes. Les séquences citées (POST → vérification → PUT confirm) et les effets décrits ne sont que des **indications provisoires issues du Swagger**, à re-vérifier dans la fiche dès qu'elle sera disponible. Aucun accès au bac à sable de la DGI n'est disponible pour le moment.
+> **Fiche technique non incluse dans ce dépôt :** tout ce qui n'est pas vérifié dans la fiche technique est passé en « à confirmer » : la colonne « Appel e-MECeF » vaut donc « à confirmer » pour toutes les lignes. Les séquences citées (POST → vérification → PUT confirm) et les effets décrits ne sont que des **indications provisoires issues du Swagger**, à re-vérifier dans la fiche technique. Le prototype fonctionne par défaut en mode simulation (`EMECEF_MODE=simulation`).
 
 | Opération | Appel e-MECeF : oui, non ou à confirmer | Moment de l'appel | Effets sur facture, stock et caisse |
 |---|---|---|---|

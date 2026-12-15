@@ -1,6 +1,6 @@
 # Rapport de résultats de tests — partie 2
 
-Environnement : Windows, rustc 1.100.0. Commandes : `cargo test` (avec `DATABASE_URL` vers le PostgreSQL Docker local, requis par le test `#[sqlx::test]`), `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`. Aucun appel réel à la DGI (mode simulation + wiremock uniquement ; pas d'accès au bac à sable pour le moment).
+Environnement : Windows, rustc 1.100.0. Commandes : `cargo test` (avec `DATABASE_URL` vers le PostgreSQL Docker local, requis par le test `#[sqlx::test]`), `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`. Aucun appel réel à la DGI (mode simulation + wiremock uniquement).
 
 | # | Cas | Résultat attendu | Résultat obtenu |
 |---|---|---|---|
@@ -26,4 +26,4 @@ Vérification PostgreSQL réelle (Docker, mode simulation, faite le 15/12/2026) 
 
 ## Limite anti-doublon après timeout (à confirmer dans la fiche technique)
 
-Après un timeout du `POST /api/invoice`, la demande précédente **ne peut pas être recherchée par `reference`** avec la documentation disponible : `GET /api/invoice` n'accepte aucun paramètre documenté et `pendingRequestsList` ne contient que `date` et `uid` par demande. Si la réponse du POST est perdue alors que le serveur a traité la demande, l'uid est inconnu et le réessai émettra un nouveau POST avec la même `reference` : un doublon est alors possible tant que la déduplication serveur sur `reference` n'est pas confirmée (fiche technique absente à ce jour). Cette limite ne concerne pas le cas où l'uid est déjà stocké (panne à la confirmation) : le réessai vérifie alors la facture par `GET /api/invoice/{uid}` et confirme sans nouveau POST (tests n° 3, 8 et 11).
+Après un timeout du `POST /api/invoice`, la demande précédente **ne peut pas être recherchée par `reference`** avec la documentation disponible : `GET /api/invoice` n'accepte aucun paramètre documenté et `pendingRequestsList` ne contient que `date` et `uid` par demande. Si la réponse du POST est perdue alors que le serveur a traité la demande, l'uid est inconnu et le réessai émettra un nouveau POST avec la même `reference` : un doublon est alors possible tant que la déduplication serveur sur `reference` n'est pas confirmée (fiche technique non incluse dans ce dépôt). Cette limite ne concerne pas le cas où l'uid est déjà stocké (panne à la confirmation) : le réessai vérifie alors la facture par `GET /api/invoice/{uid}` et confirme sans nouveau POST (tests n° 3, 8 et 11).

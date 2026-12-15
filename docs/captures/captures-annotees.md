@@ -1,6 +1,6 @@
 # Démonstration et captures annotées — prototype e-MECeF
 
-Réalisées le 15/12/2026 sur l'environnement local du prototype (Rust/axum + PostgreSQL Docker), en **mode simulation** : aucun appel réel à la DGI. Toutes les valeurs `SIM-…` sont fictives. La démonstration est rejouable avec les étapes du `README.md` et le script `docs/demo.md` du dépôt ; les sorties brutes complètes sont dans les fichiers `sortie-*.json` joints à ce document.
+Réalisées sur le prototype (Rust/axum + PostgreSQL Docker), en **mode simulation** : aucun appel réel à la DGI. Toutes les valeurs `SIM-…` sont fictives. La démonstration est rejouable avec les étapes du `README.md` et le script `docs/demo.md` du dépôt ; les sorties brutes complètes sont dans les fichiers `sortie-*.json` joints à ce document.
 
 ## Capture 1 — Page de vente (catalogue, panier, bandeau simulation)
 

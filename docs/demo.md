@@ -11,7 +11,7 @@ Prérequis : `docker compose up -d` puis `cargo run` (voir README). Navigateur s
    (adapter le nom du conteneur si besoin). Montrer la ligne créée, `tentatives = 1`.
 4. **(1:30) Scénario rejet** — arrêter le serveur, passer `EMECEF_SCENARIO_SIMULE=rejet` dans `.env`, relancer, valider une vente : statut `Rejetee`, code `SIM-REJET`, message lisible. (Remettre ensuite `succes`.)
 5. **(2:00) Scénario « à réessayer » sans doublon** — passer `EMECEF_SCENARIO_SIMULE=indisponibilite_confirmation`, relancer, valider une vente : statut `ARetenter`, uid déjà présent (panne simulée à la confirmation). Cliquer « Réessayer la normalisation » : statut `Normalisee`, et `tentatives` passe à 2 en base alors qu'un seul uid `SIM-…` existe — aucune deuxième facture créée (prouvé aussi par le test `wiremock_reessai_apres_panne_confirmation_sans_deuxieme_facture`).
-6. **(2:45) Conclusion** — rappeler les points « à confirmer » (fiche technique, accès bac à sable, types `FV/FA/EV/EA`, idempotence serveur) : voir `docs/synthese-emecf.md`.
+6. **(2:45) Conclusion** — rappeler les points « à confirmer » (fiche technique, configuration du bac à sable, types `FV/FA/EV/EA`, idempotence serveur) : voir `docs/synthese-emecf.md`.
 
 ## Plan de captures annotées (à réaliser par l'étudiant)
 
