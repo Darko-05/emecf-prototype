@@ -1,0 +1,135 @@
+{
+  "note": "Instantane du compte de demonstration (donnees fictives, aucun paiement). Les champs de contact et secrets sont retires.",
+  "entreprise": {
+    "id": 285,
+    "name": "Commerce Test EMECeF",
+    "facturation_numerique": false
+  },
+  "parametres_emecf": [],
+  "categories": [
+    {
+      "id": 294,
+      "name": "Categorie Test EMECeF"
+    }
+  ],
+  "produits_via_agent_242": [
+    {
+      "id": 1755,
+      "name": "Article Test EMECeF A",
+      "reference": "0000000001",
+      "qte_theorique": 0,
+      "qte_physique": 0,
+      "category": {
+        "id": 294,
+        "name": "Categorie Test EMECeF"
+      },
+      "measure_types": []
+    },
+    {
+      "id": 1757,
+      "name": "Article Test EMECeF C",
+      "reference": "0000000002",
+      "qte_theorique": 0,
+      "qte_physique": 0,
+      "category": {
+        "id": 294,
+        "name": "Categorie Test EMECeF"
+      },
+      "measure_types": [
+        {
+          "id": 199
+        }
+      ]
+    }
+  ],
+  "produits_via_agent_237": [
+    {
+      "id": 1756,
+      "name": "Article Test EMECeF B",
+      "reference": "0000000001",
+      "qte_theorique": 0,
+      "qte_physique": 0,
+      "category": {
+        "id": 294,
+        "name": "Categorie Test EMECeF"
+      },
+      "measure_types": []
+    }
+  ],
+  "fournisseurs": [
+    {
+      "id": 85,
+      "name": "Fournisseur Test EMECeF"
+    }
+  ],
+  "compartiments": [
+    {
+      "id": 286,
+      "name": "RAYON PRINCIPAL"
+    }
+  ],
+  "stock_pour_la_vente": [
+    {
+      "id": 1970,
+      "produit_id": 1757,
+      "produit": "Article Test EMECeF C",
+      "quantite": 7,
+      "prix_achat": 800,
+      "prix_vente": 1000,
+      "compartiment_id": 286
+    }
+  ],
+  "ventes": [
+    {
+      "id": 478,
+      "reference": "0000000002",
+      "date": "2026-12-17T04:19:12.073",
+      "amount_original": 1000,
+      "amount_remise": 0,
+      "amount_tva": 0,
+      "amount_aib": 0,
+      "amount_to_pay": 1000,
+      "amount_paid": 1000,
+      "rest_to_pay": 0,
+      "is_balanced": true,
+      "lignes": [
+        {
+          "produit_id": 1757,
+          "p_vente": 1000,
+          "quantite": 1,
+          "tax": "E"
+        }
+      ]
+    },
+    {
+      "id": 476,
+      "reference": "0000000001",
+      "date": "2026-12-17T04:15:07.933",
+      "amount_original": 2000,
+      "amount_remise": 0,
+      "amount_tva": 0,
+      "amount_aib": 0,
+      "amount_to_pay": 2000,
+      "amount_paid": 2000,
+      "rest_to_pay": 0,
+      "is_balanced": true,
+      "lignes": [
+        {
+          "produit_id": 1757,
+          "p_vente": 1000,
+          "quantite": 2,
+          "tax": "E"
+        }
+      ]
+    }
+  ],
+  "document_genere": {
+    "mode": "ticket de la vente supplementaire",
+    "fichier": "ishowo-vente.pdf",
+    "octets": 27657,
+    "vente_supplementaire": {
+      "statut": 200,
+      "mode": "vente supplementaire de 1 unite pour capturer le ticket"
+    }
+  }
+}
