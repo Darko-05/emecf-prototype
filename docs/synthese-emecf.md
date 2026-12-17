@@ -1,4 +1,4 @@
-# Synthèse de la documentation e-MECeF (lue avant tout code)
+# Synthèse de la documentation e-MECeF
 
 Sources lues le 15/12/2026 :
 - Swagger e-MCF API V1 : https://developper.impots.bj/sygmef-emcf/swagger/v1/swagger.json
